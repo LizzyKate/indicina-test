@@ -35,6 +35,7 @@ export default function UrlList({ items, isLoading }: UrlListProps) {
         >
           <div className="flex items-center gap-3 justify-between flex-wrap">
             <Link
+              target="_blank"
               className="short-link"
               href={`/${item.urlPath}`}
               title="Visit short link"
@@ -43,7 +44,7 @@ export default function UrlList({ items, isLoading }: UrlListProps) {
             </Link>
             <Link
               className="bg-badge text-accent rounded-full py-0.5 px-2.25 text-xs font-bold"
-              href="#"
+              href={`/stats/${item.urlPath}`}
               title="View statistics"
             >
               stats

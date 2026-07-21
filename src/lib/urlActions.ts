@@ -60,3 +60,9 @@ export async function visitAndResolve(urlPath: string): Promise<UrlItem> {
   const updated = store.bumpVisitCount(urlPath);
   return wait(updated ?? item);
 }
+
+export async function getStatsForPath(urlPath: string): Promise<UrlItem> {
+  const item = store.findByPath(urlPath);
+  if (!item) throw new NotFoundError(`No URL found for path "${urlPath}".`);
+  return wait(item);
+}

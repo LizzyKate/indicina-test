@@ -108,7 +108,7 @@ button.secondary {
 button.secondary:hover:not(:disabled) {
   background: var(--border);
 }
-.url-item .short-link {
+.short-link {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
 }
