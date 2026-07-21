@@ -1,6 +1,6 @@
 import { encodeId } from "./shortCode";
 import * as store from "./urlStore";
-import { UrlItem, ValidationError } from "./types";
+import { UrlItem, NotFoundError, ValidationError } from "./types";
 
 export const SHORT_DOMAIN = "http://short.est";
 
@@ -52,4 +52,11 @@ export async function listUrls(query?: string): Promise<UrlItem[]> {
   return wait(
     all.filter((item) => item.longUrl.toLowerCase().includes(needle)),
   );
+}
+
+export async function visitAndResolve(urlPath: string): Promise<UrlItem> {
+  const item = store.findByPath(urlPath);
+  if (!item) throw new NotFoundError(`No URL found for path "${urlPath}".`);
+  const updated = store.bumpVisitCount(urlPath);
+  return wait(updated ?? item);
 }
