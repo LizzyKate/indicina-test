@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { visitAndResolve } from "@/lib/urlActions";
-import Link from "next/dist/client/link";
+import Link from "next/link";
 
 type Status = "resolving" | "not-found" | "redirecting";
 
