@@ -66,3 +66,22 @@ export async function getStatsForPath(urlPath: string): Promise<UrlItem> {
   if (!item) throw new NotFoundError(`No URL found for path "${urlPath}".`);
   return wait(item);
 }
+
+export async function getOriginalUrl(
+  shortUrlOrPath: string,
+): Promise<{ longUrl: string }> {
+  const urlPath = extractPath(shortUrlOrPath);
+  const item = store.findByPath(urlPath);
+  if (!item) throw new NotFoundError(`No URL found for "${shortUrlOrPath}".`);
+  return wait({ longUrl: item.longUrl });
+}
+
+function extractPath(input: string): string {
+  const trimmed = input.trim();
+  try {
+    const url = new URL(trimmed);
+    return url.pathname.replace(/^\//, "");
+  } catch {
+    return trimmed.replace(/^\//, "");
+  }
+}
