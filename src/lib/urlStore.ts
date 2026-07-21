@@ -36,6 +36,11 @@ export function getAllItems(): UrlItem[] {
   );
 }
 
+export function findByPath(urlPath: string): UrlItem | undefined {
+  loadFromBrowserStorage();
+  return items.find((item) => item.urlPath === urlPath);
+}
+
 export function findByLongUrl(longUrl: string): UrlItem | undefined {
   loadFromBrowserStorage();
   return items.find((item) => item.longUrl === longUrl);
@@ -45,6 +50,21 @@ export function addItem(item: UrlItem): void {
   loadFromBrowserStorage();
   items.push(item);
   saveToBrowserStorage();
+}
+
+export function bumpVisitCount(urlPath: string): UrlItem | undefined {
+  loadFromBrowserStorage();
+  const index = items.findIndex((item) => item.urlPath === urlPath);
+  if (index === -1) return undefined;
+
+  const updated: UrlItem = {
+    ...items[index],
+    visits: items[index].visits + 1,
+    lastVisitedAt: new Date().toISOString(),
+  };
+  items[index] = updated;
+  saveToBrowserStorage();
+  return updated;
 }
 
 export function getNextId(): number {

@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { UrlItem } from "@/lib/types";
 import dayjs from "dayjs";
 
@@ -11,6 +11,7 @@ interface UrlListProps {
 function formatDate(iso: string): string {
   return dayjs(iso).format("MMM D, YYYY h:mm A");
 }
+
 export default function UrlList({ items, isLoading }: UrlListProps) {
   if (isLoading)
     return (
@@ -25,7 +26,6 @@ export default function UrlList({ items, isLoading }: UrlListProps) {
       </div>
     );
   }
-
   return (
     <div className="flex flex-col gap-2.5">
       {items.map((item) => (
@@ -34,16 +34,20 @@ export default function UrlList({ items, isLoading }: UrlListProps) {
           key={item.urlPath}
         >
           <div className="flex items-center gap-3 justify-between flex-wrap">
-            <a className="short-link" href="#" title="Visit short link">
+            <Link
+              className="short-link"
+              href={`/${item.urlPath}`}
+              title="Visit short link"
+            >
               {item.shortUrl}
-            </a>
-            <a
+            </Link>
+            <Link
               className="bg-badge text-accent rounded-full py-0.5 px-2.25 text-xs font-bold"
               href="#"
               title="View statistics"
             >
               stats
-            </a>
+            </Link>
           </div>
           <div
             className="text-text text-sm overflow-hidden text-ellipsis whitespace-nowrap"
