@@ -52,6 +52,7 @@ export default function StatisticPage() {
                 target="_blank"
                 className="short-link"
                 href={`/${item.urlPath}`}
+                rel="noopener noreferrer"
               >
                 {item.shortUrl}
               </Link>

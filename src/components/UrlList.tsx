@@ -38,6 +38,7 @@ export default function UrlList({ items, isLoading }: UrlListProps) {
               target="_blank"
               className="short-link"
               href={`/${item.urlPath}`}
+              rel="noopener noreferrer"
               title="Visit short link"
             >
               {item.shortUrl}
