@@ -1,23 +1,27 @@
 "use client";
-
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { SubmitEvent } from "react";
 import { createShortUrl } from "@/lib/urlActions";
-import { ValidationError } from "../lib/types";
+import { UrlItem, ValidationError } from "../lib/types";
 
-export default function UrlForm() {
+interface UrlFormProps {
+  onCreated: (item: UrlItem) => void;
+}
+
+export default function UrlForm({ onCreated }: UrlFormProps) {
   const [longUrl, setLongUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setIsSubmitting(true);
-
     try {
       const item = await createShortUrl(longUrl);
       console.log("Shortened URL:", item);
       setLongUrl("");
+      onCreated(item);
     } catch (err) {
       setError(
         err instanceof ValidationError
@@ -44,7 +48,6 @@ export default function UrlForm() {
           {isSubmitting ? "Shortening…" : "Shorten"}
         </button>
       </form>
-
       {error && <p className="text-danger text-xs mt-2">{error}</p>}
     </div>
   );

@@ -11,6 +11,7 @@
   --accent-hover: #8aa3ff;
   --success: #35c78a;
   --danger: #ff6b6b;
+  --badge: rgba(108, 140, 255, 0.12);
 }
 
 @theme inline {
@@ -24,6 +25,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-badge: var(--badge);
 
   --radius-theme: var(--radius);
 
@@ -105,4 +107,8 @@ button.secondary {
 
 button.secondary:hover:not(:disabled) {
   background: var(--border);
+}
+.url-item .short-link {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
 }

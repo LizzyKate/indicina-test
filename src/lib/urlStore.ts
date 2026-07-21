@@ -29,6 +29,13 @@ function saveToBrowserStorage(): void {
   window.localStorage.setItem(COUNTER_KEY, String(counter));
 }
 
+export function getAllItems(): UrlItem[] {
+  loadFromBrowserStorage();
+  return [...items].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+}
+
 export function findByLongUrl(longUrl: string): UrlItem | undefined {
   loadFromBrowserStorage();
   return items.find((item) => item.longUrl === longUrl);

@@ -43,3 +43,13 @@ export async function createShortUrl(longUrl: string): Promise<UrlItem> {
   store.addItem(item);
   return wait(item);
 }
+
+export async function listUrls(query?: string): Promise<UrlItem[]> {
+  const all = store.getAllItems();
+  if (!query || query.trim().length < 3) return wait(all);
+
+  const needle = query.trim().toLowerCase();
+  return wait(
+    all.filter((item) => item.longUrl.toLowerCase().includes(needle)),
+  );
+}
