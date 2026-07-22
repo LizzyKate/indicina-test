@@ -17,3 +17,15 @@ export function encodeId(id: number): string {
   }
   return result;
 }
+
+// Turn "4c92" back into 1000000.
+export function decodeId(code: string): number {
+  if (!code || !/^[0-9A-Za-z]+$/.test(code)) {
+    throw new RangeError("decodeId expects a non-empty base62 string");
+  }
+  let id = 0;
+  for (const char of code) {
+    id = id * BASE + ALPHABET.indexOf(char);
+  }
+  return id;
+}

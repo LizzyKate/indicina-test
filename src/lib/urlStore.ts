@@ -73,3 +73,10 @@ export function getNextId(): number {
   saveToBrowserStorage();
   return counter;
 }
+
+// Only used by tests, to start each test with a clean, empty array.
+export function resetForTests(): void {
+  items = [];
+  counter = COUNTER_SEED;
+  hasLoaded = true;
+}
