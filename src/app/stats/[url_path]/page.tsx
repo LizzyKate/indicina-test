@@ -30,7 +30,7 @@ export default function StatisticPage() {
   }, [params.url_path]);
 
   return (
-    <main className="min-w-3xl mx-auto p-6">
+    <main className="w-3xl max-w-4xl mx-auto p-6">
       <header className="mb-8">
         <h1 className="text-[28px] font-bold flex items-center gap-2 mb-1.5">
           Statistics
