@@ -35,7 +35,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className="w-3xl max-w-4xl mx-auto p-6">
+    <main className="w-full lg:w-3/4 max-w-4xl mx-auto lg:p-6 p-4">
       <header className="mb-8">
         <h1 className="text-[28px] font-bold flex items-center gap-2 mb-1.5">
           ShortLink
